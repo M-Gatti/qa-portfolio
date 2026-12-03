@@ -52,6 +52,9 @@ Every document carries one of two labels:
 | [Bug triage](flows/en/bug-triage.md) | ✅ QA side · 📚 meeting format |
 
 ### Case study
+[qa-engine: one command per QA step](case-study/en/qa-engine-one-command-per-step.md) · ✅ Applied in practice (own project)
+Scripts execute, AI writes, the QA approves; runs daily in CI with a [public dashboard](https://m-gatti.github.io/qa-engine/). Code: [M-Gatti/qa-engine](https://github.com/M-Gatti/qa-engine).
+
 [From one test plan per sprint to a test repository by journey, with an AI-assisted workflow](case-study/en/test-repository-and-ai-workflow.md) · ✅ Applied in practice
 Fictional scenario, real techniques and decisions.
 

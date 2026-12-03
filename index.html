@@ -287,6 +287,7 @@ article tr:last-child td{border-bottom:0}
           <li><b>Test management</b><span>Azure DevOps (Boards, Test Plans, Wiki) and Jira; a test repository organized by user journey</span></li>
           <li><b>Releases</b><span>Release coordination with the team, UAT, screen checks against Figma and Zeplin</span></li>
           <li><b>AI in the QA workflow</b><span>Test case drafts from test recordings, with checks, dry-run and human approval</span></li>
+          <li><b>Test automation tooling</b><span>Playwright per user profile with video evidence, a QA CLI with hash-approved Azure DevOps attachments, daily runs in GitHub Actions (qa-engine, own project)</span></li>
           <li><b>Tools</b><span>Basic SQL and Python, Git and GitHub, DevTools</span></li>
         </ul>
         <ul class="sk pt">
@@ -296,6 +297,7 @@ article tr:last-child td{border-bottom:0}
           <li><b>Gestão de testes</b><span>Azure DevOps (Boards, Test Plans, Wiki) e Jira; repositório de casos organizado por jornada</span></li>
           <li><b>Releases</b><span>Coordenação de release com o time, UAT, validação de telas no Figma e no Zeplin</span></li>
           <li><b>IA no fluxo de QA</b><span>Rascunhos de casos a partir das gravações dos testes, com checagens, dry-run e aprovação humana</span></li>
+          <li><b>Ferramental de automação</b><span>Playwright por perfil de usuário com evidência em vídeo, CLI de QA com anexos no Azure DevOps aprovados por hash, execução diária no GitHub Actions (qa-engine, projeto próprio)</span></li>
           <li><b>Ferramentas</b><span>SQL e Python básicos, Git e GitHub, DevTools</span></li>
         </ul>
       </div>
@@ -324,10 +326,12 @@ article tr:last-child td{border-bottom:0}
     <ol class="tl">
       <li class="done rv"><span class="st"><span class="en">Done</span><span class="pt">Feito</span></span><b class="en">Documentation library</b><b class="pt">Biblioteca de documentação</b><p class="en">Templates, techniques, flows and the case study on this page.</p><p class="pt">Templates, técnicas, fluxos e o estudo de caso desta página.</p></li>
       <li class="now rv"><span class="st"><span class="en">In progress</span><span class="pt">Em andamento</span></span><b class="en">AI-assisted execution</b><b class="pt">Execução assistida por IA</b><p class="en">Agents running manual test scripts and recording evidence, under human review.</p><p class="pt">Agentes executando roteiros de teste e gravando evidências, com revisão humana.</p></li>
-      <li class="now rv"><span class="st"><span class="en">In progress</span><span class="pt">Em andamento</span></span><b class="en">Playwright in CI</b><b class="pt">Playwright em CI</b><p class="en">Automated tests on every push, with a published report.</p><p class="pt">Testes automatizados a cada push, com relatório publicado.</p></li>
+      <li class="done rv"><span class="st"><span class="en">Done</span><span class="pt">Feito</span></span><b class="en">Playwright in CI</b><b class="pt">Playwright em CI</b><p class="en">qa-engine runs its E2E suites every day in GitHub Actions and publishes a dashboard with videos, reports and failure analysis.</p><p class="pt">O qa-engine roda as suítes E2E todo dia no GitHub Actions e publica um painel com vídeos, relatórios e análise das falhas.</p></li>
       <li class="plan rv"><span class="st"><span class="en">Planned</span><span class="pt">Planejado</span></span><b class="en">Manual testing</b><b class="pt">Testes manuais</b><p class="en">Cases, bugs and a summary report on a public demo app, using these templates.</p><p class="pt">Casos, bugs e relatório de resumo num app público de demonstração, usando estes templates.</p></li>
     </ol>
     <div class="rows proj rv">
+      <button class="row" type="button" data-ext="qaengine"><span class="id">PROJ-02</span><span class="t">qa-engine<svg class="ic"><use href="#i-arrow"/></svg></span><span class="tag ap"><svg class="ic"><use href="#i-check"/></svg><span class="en">applied in practice</span><span class="pt">aplicado na prática</span></span><span class="d en">One command per QA step: Playwright per profile, evidence, Azure DevOps attachments with hash approval, failure analysis. Python, Playwright, GitHub Actions.</span><span class="d pt">Um comando por etapa de QA: Playwright por perfil, evidências, anexos no Azure DevOps com aprovação por hash, análise de falhas. Python, Playwright, GitHub Actions.</span></button>
+      <button class="row" type="button" data-ext="qarotina"><span class="id">PROJ-03</span><span class="t"><span class="en">qa-engine daily report</span><span class="pt">Relatório diário do qa-engine</span><svg class="ic"><use href="#i-arrow"/></svg></span><span class="tag ap"><svg class="ic"><use href="#i-check"/></svg><span class="en">live</span><span class="pt">no ar</span></span><span class="d en">Pass rate, tests per day, failures by type and flaky tests, updated every morning.</span><span class="d pt">Aprovação, testes por dia, falhas por tipo e instáveis, atualizado toda manhã.</span></button>
       <button class="row" type="button" data-ext="desafio"><span class="id">PROJ-01</span><span class="t">Desafio-dti<svg class="ic"><use href="#i-arrow"/></svg></span><span class="tag st"><svg class="ic"><use href="#i-book"/></svg><span class="en">study</span><span class="pt">estudo</span></span><span class="d en">Authentication and sign-up flows automated with Cypress and BDD.</span><span class="d pt">Fluxos de autenticação e cadastro automatizados com Cypress e BDD.</span></button>
     </div>
   </div></section>
@@ -370,12 +374,13 @@ article tr:last-child td{border-bottom:0}
 <script>
 {
 document.documentElement.classList.add('js');
-const EXT={repo:'https://github.com/M-Gatti/qa-portfolio',github:'https://github.com/M-Gatti',linkedin:'https://linkedin.com/in/gattisj',desafio:'https://github.com/M-Gatti/Desafio-dti'};
+const EXT={repo:'https://github.com/M-Gatti/qa-portfolio',github:'https://github.com/M-Gatti',linkedin:'https://linkedin.com/in/gattisj',desafio:'https://github.com/M-Gatti/Desafio-dti',qaengine:'https://github.com/M-Gatti/qa-engine',qarotina:'https://m-gatti.github.io/qa-engine/'};
 const MAIL=['gattimarcussj','gmail.com'].join('@');
 const SEC={cs:{en:'Case study',pt:'Estudo de caso',p:'CASO'},tec:{en:'Test design techniques',pt:'Técnicas de design de teste',p:'TEC'},flw:{en:'QA flows',pt:'Fluxos de QA',p:'FLX'},tpl:{en:'Templates',pt:'Templates',p:'TPL'}};
 const LAB={ap:{en:'applied in practice',pt:'aplicado na prática',ic:'i-check'},st:{en:'study reference',pt:'referência de estudo',ic:'i-book'},mx:{en:'practice + study',pt:'prática + estudo',ic:'i-check'}};
 const D=(id,s,l,en,pt,te,tp,de,dp)=>({id,s,l,en,pt,t:{en:te,pt:tp},d:{en:de,pt:dp}});
 const DOCS=[
+ D('qa-engine','cs','ap','case-study/en/qa-engine-one-command-per-step.md','case-study/pt-br/qa-engine-um-comando-por-etapa.md','qa-engine: one command per QA step','qa-engine: um comando por etapa de QA','Scripts execute, AI writes, the QA approves. Runs daily in CI','O script executa, a IA escreve, o QA aprova. Roda todo dia em CI'),
  D('case-study','cs','ap','case-study/en/test-repository-and-ai-workflow.md','case-study/pt-br/repositorio-de-casos-e-fluxo-com-ia.md','Test repository by journey, with an AI-assisted workflow','Repositório de casos por jornada, com fluxo assistido por IA','Fictional scenario, real techniques and decisions','Cenário fictício, técnicas e decisões reais'),
  D('techniques','tec','mx','techniques/en/test-design-techniques.md','techniques/pt-br/tecnicas-de-design-de-teste.md','Six techniques, one example','Seis técnicas, um exemplo','Six techniques from the CTFL v4.0 syllabus, each solved on the same example','Seis técnicas do syllabus CTFL v4.0, cada uma resolvida no mesmo exemplo'),
  D('qa-flow','flw','ap','flows/en/qa-flow-user-story.md','flows/pt-br/fluxo-de-qa-da-historia.md','QA flow for a user story','Fluxo de QA de uma história','From refinement to Done','Do refinamento ao Done'),
@@ -396,7 +401,7 @@ const DOCS=[
  D('privacy','tpl','st','templates/en/test-data-privacy-checklist.md','templates/pt-br/massa-de-teste-e-privacidade.md','Test data and privacy (LGPD)','Massa de teste e privacidade (LGPD)','Handling data while testing, and what to test','Como tratar dados ao testar, e o que testar')
 ];
 const TECH=[['ap','Equivalence partitioning','Partição de equivalência','4.2.1','1-equivalence-partitioning','1-partição-de-equivalência'],['ap','Boundary value analysis','Análise de valor limite','4.2.2','2-boundary-value-analysis','2-análise-de-valor-limite'],['ap','Decision table testing','Tabela de decisão','4.2.3','3-decision-table-testing','3-tabela-de-decisão'],['st','State transition testing','Transição de estado','4.2.4','4-state-transition-testing','4-transição-de-estado'],['st','Error guessing','Suposição de erro','4.4.1','5-error-guessing','5-suposição-de-erro-error-guessing'],['ap','Exploratory testing','Teste exploratório','4.4.2','6-exploratory-testing','6-teste-exploratório']];
-const START=['case-study','techniques','fail-vs-blocked'];
+const START=['qa-engine','case-study','techniques'];
 const ORDER=['cs','tec','flw','tpl'];
 const byPath={};DOCS.forEach(d=>{byPath[d.en]={d,lang:'en'};byPath[d.pt]={d,lang:'pt'}});
 const $=id=>document.getElementById(id);
