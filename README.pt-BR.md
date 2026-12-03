@@ -52,6 +52,9 @@ Todo documento traz um de dois selos:
 | [Triagem de bug](flows/pt-br/triagem-de-bug.md) | ✅ Parte do QA · 📚 formato da reunião |
 
 ### Estudo de caso
+[qa-engine: um comando por etapa de QA](case-study/pt-br/qa-engine-um-comando-por-etapa.md) · ✅ Aplicado na prática (projeto próprio)
+O script executa, a IA escreve, o QA aprova; roda todo dia em CI com [painel público](https://m-gatti.github.io/qa-engine/). Código: [M-Gatti/qa-engine](https://github.com/M-Gatti/qa-engine).
+
 [De um plano de teste por sprint para um repositório de casos por jornada, com um fluxo assistido por IA](case-study/pt-br/repositorio-de-casos-e-fluxo-com-ia.md) · ✅ Aplicado na prática
 Cenário fictício, técnicas e decisões reais.
 
