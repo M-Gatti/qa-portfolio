@@ -78,6 +78,12 @@ def conferir(raiz: Path, saida: Path) -> list[str]:
                     if nome == "desktop":
                         hrefs = page.eval_on_selector_all("a[href]", "els => els.map(e => e.getAttribute('href'))")
                         for href in sorted(set(hrefs)):
+                            if href.startswith("#doc="):
+                                # rota do leitor (spec 0021): o documento precisa existir na biblioteca da página
+                                doc = href[5:].split("/")[0]
+                                if not page.evaluate("id => (window.BIB || []).some(d => d.id === id)", doc):
+                                    problemas.append(f"{pag}: link para documento inexistente: {href}")
+                                continue
                             if href.startswith("#"):
                                 alvo = href[1:]
                                 if alvo and not page.evaluate("id => !!document.getElementById(id)", alvo):
