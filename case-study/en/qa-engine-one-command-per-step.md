@@ -2,7 +2,8 @@
 
 > ✅ **Applied in practice** · own project, public, running daily in CI · December 2026
 > Code: [github.com/M-Gatti/qa-engine](https://github.com/M-Gatti/qa-engine) · Live daily report: [m-gatti.github.io/qa-engine](https://m-gatti.github.io/qa-engine/)
-> Demonstrated on a fictional portal and on a public practice site. No client data, names or screens.
+> Demonstrated on two public practice sites (TodoMVC and OWASP Juice Shop) and on a fictional portal used in the engine's own tests. No client data, names or screens.
+> Built with AI assistance: the specs, decisions and review are mine; much of the code was written by the AI from them.
 
 ## The problem
 
@@ -68,7 +69,7 @@ Evidence belongs in the work item, not on a laptop. `qa limpar` reads the work i
 
 ## Running every day on its own
 
-A scheduled GitHub Actions workflow runs two suites with the same `qa` commands, the fictional portal and the public [TodoMVC](https://demo.playwright.dev/todomvc) demo, and publishes a dashboard with 30-day pass rate, tests per day, failures by type, flaky tests, videos, PDFs and the Playwright reports.
+A scheduled GitHub Actions workflow runs two suites with the same `qa` commands, the public [TodoMVC](https://demo.playwright.dev/todomvc) demo and the OWASP Juice Shop store (MIT licence, in a Docker copy inside the Action itself, with test data created by the tests), and publishes a dashboard with 30-day pass rate, tests per day, failures by type, flaky tests, videos, PDFs and the Playwright reports.
 
 ## What I would show in an interview
 
