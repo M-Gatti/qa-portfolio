@@ -840,7 +840,9 @@ rota();
   // gráfico com a geometria das ilustrações: eixo 80–100%, volume, falhas em vermelho, hoje destacado
   function desenha(svg, R) {
     const [, , W, H] = (svg.getAttribute('viewBox') || '0 0 600 200').split(/\s+/).map(Number);
-    const dias = R.dias, n = dias.length; if (!n) return;
+    // começa no primeiro dia com execução (mínimo de 2 pontos), para o histórico curto não ficar espremido no canto
+    let i0 = R.dias.findIndex(d => d.total); i0 = Math.max(0, Math.min(i0 < 0 ? 0 : i0, R.dias.length - 2));
+    const dias = R.dias.slice(i0), n = dias.length; if (!n) return;
     const x0 = 40, x1 = W - 10, top = 12, base = H - 30, X = k => x0 + (x1 - x0) * (n === 1 ? 1 : k / (n - 1));
     const Y = t => base - (Math.max(.8, Math.min(1, t)) - .8) / .2 * (base - top);
     const maxv = Math.max(1, ...dias.map(d => d.total));
@@ -894,7 +896,7 @@ rota();
       if (ul) {
         const inst = ul.querySelector('.j-inst'); suites(ul, R, inst);
         const seq = (R.instaveis_seq || [])[0];
-        if (inst) inst.querySelector('.seq').innerHTML = seq ? seq.map(st => `<i${st === 'falhou' ? ' class="n"' : ''}></i>`).join('') : '';
+        if (inst) inst.querySelector('.seq').innerHTML = seq ? seq.map(st => `<i${st === 'falhou' ? ' class="n"' : ''}></i>`).join('') : `<small>${B('nenhum teste instável', 'no flaky tests')}</small>`;
       }
       jan.setAttribute('aria-label', 'Painel diário do qa-engine, com dados reais');
       jan.classList.add('ao-vivo');
