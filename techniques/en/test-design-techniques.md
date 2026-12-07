@@ -9,7 +9,7 @@ Organized along chapter 4 of the **ISTQB CTFL v4.0** syllabus (black-box and exp
 | [Boundary value analysis](#2-boundary-value-analysis) | 4.2.2 | ✅ Applied in practice |
 | [Decision table testing](#3-decision-table-testing) | 4.2.3 | ✅ Applied in practice |
 | [State transition testing](#4-state-transition-testing) | 4.2.4 | 📚 Study reference |
-| [Error guessing](#5-error-guessing) | 4.4.1 | 📚 Study reference |
+| [Error guessing](#5-error-guessing) | 4.4.1 | ✅ Applied in practice |
 | [Exploratory testing](#6-exploratory-testing) | 4.4.2 | ✅ Applied in practice |
 
 **The shared rule (TrilhaFit):** a member can book **1 to 4 spots** in one booking (for themselves and guests). Plans: *Basic*, *Plus*, *Premium*.
@@ -112,7 +112,7 @@ stateDiagram-v2
 ---
 
 ## 5. Error guessing
-📚 **Study reference**
+✅ **Applied in practice**
 
 Uses knowledge of how systems usually fail to anticipate defects. The syllabus suggests turning that knowledge into a list of **fault attacks**.
 
