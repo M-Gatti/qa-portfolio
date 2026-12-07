@@ -21,6 +21,8 @@
 --vidro-bg:linear-gradient(180deg,rgba(255,255,255,.62),rgba(252,250,246,.38));--vidro-f:blur(18px) saturate(1.8)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scrollbar-width:thin;scrollbar-color:var(--azul-1) transparent}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--azul-1);border-radius:10px;border:3px solid var(--fundo)}::-webkit-scrollbar-track{background:transparent}
 body{margin:0;background:var(--fundo);color:var(--tinta);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--azul)} :focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 .w{max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
@@ -220,6 +222,25 @@ html[data-lang=pt] .lang i{transform:translateX(100%)}
 .leg button{all:unset;cursor:pointer;font:500 13px var(--sans);color:var(--suave);padding:6px 9px;border-radius:8px;display:inline-flex;gap:6px;align-items:center;transition:background .2s}
 .leg button:hover{background:var(--areia)} .leg button[aria-pressed=true]{background:var(--azul-0);color:var(--noite)}
 .desc{color:var(--suave);font-size:14px;margin:0 0 10px}
+.acoes-bib{display:flex;gap:4px}
+.lk{all:unset;cursor:pointer;font:500 13.5px var(--sans);color:var(--azul);padding:6px 8px;border-radius:8px}
+.lk:hover{background:var(--azul-0)} .lk:focus-visible{outline:2px solid var(--azul)}
+.dobra{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.2,.7,.2,1)}
+.dobra.aberta{grid-template-rows:1fr} .dobra>div{overflow:hidden}
+.pasta+.pasta{border-top:1px solid var(--linha)}
+.ptop{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:16px auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:14px 4px;border-radius:10px}
+.ptop:hover{background:var(--fundo)} .ptop:focus-visible{outline:2px solid var(--azul)}
+.pn{font:600 18px/1.2 var(--serif)} .pd{color:var(--suave);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc{font:400 12.5px var(--mono);color:var(--suave);background:var(--areia);border-radius:6px;padding:1px 7px}
+.chev{width:12px;height:12px;color:var(--suave);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.ptop .sx,.tg .sx{width:12px;height:12px;color:var(--suave);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.ptop[aria-expanded=true]>.sx,.tg[aria-expanded=true]>.sx{transform:rotate(90deg)}
+.pasta .lista{padding:0 0 10px 28px}
+.item.pai{position:relative}
+.tg{all:unset;cursor:pointer;position:absolute;left:-26px;top:15px;width:20px;height:20px;display:grid;place-items:center;border-radius:6px}
+.tg:hover{background:var(--areia)} .tg:focus-visible{outline:2px solid var(--azul)}
+.filhos{margin:0 0 12px 80px}
+@media (max-width:640px){.pd{display:none}.ptop{grid-template-columns:16px minmax(0,1fr) auto}.pasta .lista{padding-left:20px}.tg{left:-22px}}
 .caixa{padding:6px 18px}
 .grupo+.grupo{margin-top:22px}
 .grupo h3{font:600 13px var(--sans);color:var(--suave);margin:8px 0 2px;display:flex;justify-content:space-between}
@@ -262,10 +283,10 @@ mark{background:var(--ambar-0);color:inherit;border-radius:2px}
       <input id="q" type="search" autocomplete="off"></label>
   </div>
   <div class="barra">
-    <div class="seg vidro" id="abas" role="tablist" aria-label="Tipo"></div>
+    <div class="acoes-bib"><button type="button" class="lk" id="abre-tudo"><span lang="pt">Expandir tudo</span><span lang="en">Expand all</span></button><button type="button" class="lk" id="fecha-tudo"><span lang="pt">Recolher tudo</span><span lang="en">Collapse all</span></button></div>
     <div class="leg" id="leg" role="group"></div>
   </div>
-  <div class="cartao caixa luz" id="painel-bib" role="tabpanel"></div>
+  <div class="cartao caixa luz" id="painel-bib"></div>
   <p class="rodape-bib" id="total" aria-live="polite"></p>
 </div></section>
 
@@ -295,7 +316,7 @@ mark{background:var(--ambar-0);color:inherit;border-radius:2px}
 
 <style>
 /* próximos passos: linha do tempo leve, na horizontal */
-.contato{margin-bottom:16px}.mail{font:400 14px var(--mono);margin:0 0 6px}.idiomas{color:var(--suave);font-size:14px;margin:0}
+.contato{margin-bottom:16px}.contato .mono{font:400 13.5px var(--mono)}.contato .cp{width:14px;height:14px;color:var(--suave)}.mail{font:400 14px var(--mono);margin:0 0 6px}.idiomas{color:var(--suave);font-size:14px;margin:0}
 .aviso{font-size:13.5px;color:var(--verde);align-self:center}
 .rod{padding:28px 0 40px;font-size:13px;color:var(--suave)}.rod p{margin:0;border-top:1px solid var(--linha);padding-top:14px}
 .etapas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative;margin-bottom:56px;padding-top:30px}
@@ -426,17 +447,21 @@ mark{background:var(--ambar-0);color:inherit;border-radius:2px}
   <div class="botoes contato">
     <a class="bt" href="https://linkedin.com/in/gattisj" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2.5"/><path d="M5 7v4M5 5v.01M8 11V7m0 1.6c.4-1 1.2-1.6 2-1.6s1 .7 1 1.6V11"/></svg>LinkedIn<svg class="sx" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5"/></svg></a>
     <a class="bt" href="https://github.com/M-Gatti" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 13c-3 .9-3-1.5-4-1.8M10 14.5v-2.2c0-.7.1-1-.3-1.4 1.7-.2 3.3-.8 3.3-3.6a2.8 2.8 0 0 0-.8-2 2.6 2.6 0 0 0 0-2s-.6-.2-2.1.8a7.2 7.2 0 0 0-3.8 0C4.8 3.1 4.2 3.3 4.2 3.3a2.6 2.6 0 0 0 0 2 2.8 2.8 0 0 0-.8 2c0 2.8 1.6 3.4 3.3 3.6-.4.4-.4.8-.3 1.4v2.2"/></svg>GitHub<svg class="sx" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5"/></svg></a>
-    <button class="bt forte" type="button" id="copia-mail"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="m2.5 5 5.5 4 5.5-4"/></svg><span lang="pt">Copiar e-mail</span><span lang="en">Copy e-mail</span></button>
+    <button class="bt" type="button" id="copia-mail"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="m2.5 5 5.5 4 5.5-4"/></svg><span class="mono">gattimarcussj@gmail.com</span><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
     <span class="aviso" id="aviso" role="status"></span>
   </div>
-  <p class="mail">gattimarcussj@gmail.com</p>
   <p class="idiomas"><span lang="pt">Português (nativo) · inglês (avançado) · espanhol (intermediário)</span><span lang="en">Portuguese (native) · English (advanced) · Spanish (intermediate)</span></p>
 </div></section>
 </main>
 <style>
 .leitor{max-width:1120px;margin:0 auto;padding:28px max(5vw,20px) 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}
 .leitor[hidden],[hidden]{display:none!important}
-.ind{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;padding-right:6px}
+.ind{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;overscroll-behavior:contain;font-size:14px;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--azul-1) transparent}
+.ind .ptop{padding:8px 4px;grid-template-columns:14px minmax(0,1fr) auto;gap:8px}.ind .pn{font:600 13.5px var(--sans)}.ind .pc{font-size:11.5px}
+.ind .dobra a{margin-left:18px}
+.ind .dobra .sub{margin-left:30px}
+.cabeca{margin:0 0 22px}.cabeca .cod{font:400 12.5px var(--mono);color:var(--azul)}.cabeca h1{font:700 clamp(32px,4.4vw,46px)/1.08 var(--serif);letter-spacing:-.02em;margin:4px 0 8px}.cabeca p{margin:0;color:var(--suave);display:flex;gap:8px;align-items:center;font-size:14px}
+.exemplo{margin:0 0 26px;border-radius:12px;background:var(--sup);box-shadow:0 0 0 1px var(--linha)}.exemplo summary{cursor:pointer;padding:12px 16px;font-weight:500;color:var(--azul)}.exemplo>div{padding:0 16px 8px}
 .volta{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:500 14px var(--sans);color:var(--azul);margin-bottom:16px;padding:4px 2px;border-radius:6px}
 .volta:focus-visible{outline:2px solid var(--azul)}
 .ind h4{font:600 12.5px var(--sans);color:var(--suave);margin:14px 0 4px}
@@ -473,7 +498,7 @@ mark{background:var(--ambar-0);color:inherit;border-radius:2px}
 </style>
 <div class="leitor" id="leitor" hidden>
   <aside class="ind"><button class="volta" type="button" id="volta"><svg class="sx" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg><span lang="pt">Voltar à biblioteca</span><span lang="en">Back to the library</span></button><nav id="ind" aria-label="Documentos"></nav></aside>
-  <article><p class="trilha-doc" id="onde"></p><div class="chips" id="chips"></div><div class="doc" id="doc" tabindex="-1"></div><nav class="pe-doc" id="pe-doc"></nav></article>
+  <article><div class="doc" id="doc" tabindex="-1"></div><nav class="pe-doc" id="pe-doc"></nav></article>
 </div>
 <footer class="rod"><div class="w"><p><span lang="pt">Prévia da reforma do portfólio (spec 0021). Os documentos abrem no site atual,</span><span lang="en">Preview of the portfolio redesign (spec 0021). Documents open on the current site,</span> <a href="../">m-gatti.github.io/qa-portfolio</a>. <span lang="pt">Sem formulários, cookies ou analytics.</span><span lang="en">No forms, cookies or analytics.</span></p></div></footer>
 
@@ -482,14 +507,14 @@ mark{background:var(--ambar-0);color:inherit;border-radius:2px}
 const DATA=window.BIB=[{"s": "cs", "l": "ap", "id": "qa-engine", "p": {"en": "case-study/en/qa-engine-one-command-per-step.md", "pt": "case-study/pt-br/qa-engine-um-comando-por-etapa.md"}, "u": {"en": "#doc=qa-engine", "pt": "#doc=qa-engine"}, "c": "CASO-01", "t": {"en": "qa-engine: one command per QA step", "pt": "qa-engine: um comando por etapa de QA"}, "d": {"en": "Scripts execute, AI writes, the QA approves. Runs daily in CI", "pt": "O script executa, a IA escreve, o QA aprova. Roda todo dia em CI"}}, {"s": "cs", "l": "ap", "id": "case-study", "p": {"en": "case-study/en/test-repository-and-ai-workflow.md", "pt": "case-study/pt-br/repositorio-de-casos-e-fluxo-com-ia.md"}, "u": {"en": "#doc=case-study", "pt": "#doc=case-study"}, "c": "CASO-02", "t": {"en": "Test repository by journey, with an AI-assisted workflow", "pt": "Repositório de casos por jornada, com fluxo assistido por IA"}, "d": {"en": "Fictional scenario, real techniques and decisions", "pt": "Cenário fictício, técnicas e decisões reais"}}, {"s": "tec", "l": "mx", "id": "techniques", "p": {"en": "techniques/en/test-design-techniques.md", "pt": "techniques/pt-br/tecnicas-de-design-de-teste.md"}, "u": {"en": "#doc=techniques", "pt": "#doc=techniques"}, "c": "TEC-01", "t": {"en": "Six techniques, one example", "pt": "Seis técnicas, um exemplo"}, "d": {"en": "Six techniques from the CTFL v4.0 syllabus, each solved on the same example", "pt": "Seis técnicas do syllabus CTFL v4.0, cada uma resolvida no mesmo exemplo"}, "f": [{"l": "ap", "c": "01.1", "t": {"en": "Equivalence partitioning", "pt": "Partição de equivalência"}}, {"l": "ap", "c": "01.2", "t": {"en": "Boundary value analysis", "pt": "Análise de valor limite"}}, {"l": "ap", "c": "01.3", "t": {"en": "Decision table testing", "pt": "Tabela de decisão"}}, {"l": "st", "c": "01.4", "t": {"en": "State transition testing", "pt": "Transição de estados"}}, {"l": "st", "c": "01.5", "t": {"en": "Error guessing", "pt": "Suposição de erro"}}, {"l": "ap", "c": "01.6", "t": {"en": "Exploratory testing", "pt": "Teste exploratório"}}]}, {"s": "flw", "l": "ap", "id": "qa-flow", "p": {"en": "flows/en/qa-flow-user-story.md", "pt": "flows/pt-br/fluxo-de-qa-da-historia.md"}, "u": {"en": "#doc=qa-flow", "pt": "#doc=qa-flow"}, "c": "FLX-01", "t": {"en": "QA flow for a user story", "pt": "Fluxo de QA de uma história"}, "d": {"en": "From refinement to Done", "pt": "Do refinamento ao Done"}}, {"s": "flw", "l": "ap", "id": "fail-vs-blocked", "p": {"en": "flows/en/fail-vs-blocked.md", "pt": "flows/pt-br/fail-vs-blocked.md"}, "u": {"en": "#doc=fail-vs-blocked", "pt": "#doc=fail-vs-blocked"}, "c": "FLX-02", "t": {"en": "Fail vs Blocked", "pt": "Fail × Blocked"}, "d": {"en": "The decision that keeps a board honest: was it wrong, or could it not be tested?", "pt": "A decisão que mantém o board honesto: estava errado, ou não deu para testar?"}}, {"s": "flw", "l": "mx", "id": "bug-triage", "p": {"en": "flows/en/bug-triage.md", "pt": "flows/pt-br/triagem-de-bug.md"}, "u": {"en": "#doc=bug-triage", "pt": "#doc=bug-triage"}, "c": "FLX-03", "t": {"en": "Bug triage", "pt": "Triagem de bug"}, "d": {"en": "QA side in practice; meeting format from study", "pt": "Parte do QA na prática; reunião vinda do estudo"}}, {"s": "tpl", "l": "ap", "id": "test-case", "p": {"en": "templates/en/test-case.md", "pt": "templates/pt-br/caso-de-teste.md"}, "u": {"en": "#doc=test-case", "pt": "#doc=test-case"}, "c": "TPL-01", "t": {"en": "Test case", "pt": "Caso de teste"}, "d": {"en": "Fields, writing rules, solved example", "pt": "Campos, regras de escrita, exemplo resolvido"}}, {"s": "tpl", "l": "ap", "id": "bug-report", "p": {"en": "templates/en/bug-report.md", "pt": "templates/pt-br/bug-report.md"}, "u": {"en": "#doc=bug-report", "pt": "#doc=bug-report"}, "c": "TPL-02", "t": {"en": "Bug report", "pt": "Bug report"}, "d": {"en": "Severity vs priority, full example", "pt": "Severidade × prioridade, exemplo completo"}}, {"s": "tpl", "l": "ap", "id": "story-questions", "p": {"en": "templates/en/story-clarification-report.md", "pt": "templates/pt-br/relatorio-de-duvidas.md"}, "u": {"en": "#doc=story-questions", "pt": "#doc=story-questions"}, "c": "TPL-03", "t": {"en": "Story clarification report", "pt": "Relatório de dúvidas de PBI"}, "d": {"en": "Questions on a story, grouped by rule", "pt": "Dúvidas sobre a história, por regra"}}, {"s": "tpl", "l": "ap", "id": "task", "p": {"en": "templates/en/task.md", "pt": "templates/pt-br/task.md"}, "u": {"en": "#doc=task", "pt": "#doc=task"}, "c": "TPL-04", "t": {"en": "QA task", "pt": "Task de QA"}, "d": {"en": "Making QA work visible on the board", "pt": "Trabalho de QA visível no board"}}, {"s": "tpl", "l": "ap", "id": "release-checklist", "p": {"en": "templates/en/release-checklist.md", "pt": "templates/pt-br/checklist-de-release.md"}, "u": {"en": "#doc=release-checklist", "pt": "#doc=release-checklist"}, "c": "TPL-05", "t": {"en": "Release checklist", "pt": "Checklist de release"}, "d": {"en": "Before, go/no-go and after", "pt": "Antes, go/no-go e depois"}}, {"s": "tpl", "l": "ap", "id": "spec", "p": {"en": "templates/en/spec-acceptance-criteria.md", "pt": "templates/pt-br/spec-com-criterios-de-aceite.md"}, "u": {"en": "#doc=spec", "pt": "#doc=spec"}, "c": "TPL-06", "t": {"en": "Spec with acceptance criteria", "pt": "Spec com critérios de aceite"}, "d": {"en": "Used in my own projects", "pt": "Usado nos meus projetos próprios"}}, {"s": "tpl", "l": "st", "id": "test-plan", "p": {"en": "templates/en/test-plan.md", "pt": "templates/pt-br/plano-de-teste.md"}, "u": {"en": "#doc=test-plan", "pt": "#doc=test-plan"}, "c": "TPL-07", "t": {"en": "Test plan", "pt": "Plano de teste"}, "d": {"en": "CTFL 5.1.1 and ISO/IEC/IEEE 29119-3", "pt": "CTFL 5.1.1 e ISO/IEC/IEEE 29119-3"}}, {"s": "tpl", "l": "st", "id": "risk-matrix", "p": {"en": "templates/en/risk-matrix.md", "pt": "templates/pt-br/matriz-de-risco.md"}, "u": {"en": "#doc=risk-matrix", "pt": "#doc=risk-matrix"}, "c": "TPL-08", "t": {"en": "Risk matrix", "pt": "Matriz de risco"}, "d": {"en": "Likelihood × impact driving test depth", "pt": "Probabilidade × impacto definindo a profundidade"}}, {"s": "tpl", "l": "st", "id": "exploratory-charter", "p": {"en": "templates/en/exploratory-charter.md", "pt": "templates/pt-br/charter-exploratorio.md"}, "u": {"en": "#doc=exploratory-charter", "pt": "#doc=exploratory-charter"}, "c": "TPL-09", "t": {"en": "Exploratory test charter", "pt": "Charter exploratório"}, "d": {"en": "Charter, timebox, debrief", "pt": "Charter, tempo, debriefing"}}, {"s": "tpl", "l": "st", "id": "traceability", "p": {"en": "templates/en/traceability-matrix.md", "pt": "templates/pt-br/matriz-de-rastreabilidade.md"}, "u": {"en": "#doc=traceability", "pt": "#doc=traceability"}, "c": "TPL-10", "t": {"en": "Traceability matrix", "pt": "Matriz de rastreabilidade"}, "d": {"en": "Requirement, cases, results, defects", "pt": "Requisito, casos, resultados, defeitos"}}, {"s": "tpl", "l": "st", "id": "summary-report", "p": {"en": "templates/en/test-summary-report.md", "pt": "templates/pt-br/relatorio-de-resumo-de-teste.md"}, "u": {"en": "#doc=summary-report", "pt": "#doc=summary-report"}, "c": "TPL-11", "t": {"en": "Test summary report", "pt": "Relatório de resumo de teste"}, "d": {"en": "Recommendation first, evidence after", "pt": "Recomendação primeiro, evidência depois"}}, {"s": "tpl", "l": "st", "id": "improvement", "p": {"en": "templates/en/improvement.md", "pt": "templates/pt-br/melhoria.md"}, "u": {"en": "#doc=improvement", "pt": "#doc=improvement"}, "c": "TPL-12", "t": {"en": "Improvement", "pt": "Melhoria"}, "d": {"en": "When it is not a bug but hurts the user", "pt": "Quando não é bug, mas atrapalha"}}, {"s": "tpl", "l": "st", "id": "privacy", "p": {"en": "templates/en/test-data-privacy-checklist.md", "pt": "templates/pt-br/massa-de-teste-e-privacidade.md"}, "u": {"en": "#doc=privacy", "pt": "#doc=privacy"}, "c": "TPL-13", "t": {"en": "Test data and privacy (LGPD)", "pt": "Massa de teste e privacidade (LGPD)"}, "d": {"en": "Handling data while testing, and what to test", "pt": "Como tratar dados ao testar, e o que testar"}}];
 const ICON={"ap": "<svg class=\"mk ap\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><rect x=\"1.5\" y=\"1.5\" width=\"9\" height=\"9\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/></svg>", "st": "<svg class=\"mk st\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4.5\"/></svg>", "mx": "<svg class=\"mk mx\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4.5\"/><path d=\"M6 1.5a4.5 4.5 0 0 1 0 9z\" fill=\"currentColor\" stroke=\"none\"/></svg>"};window.MKS=ICON;
 const TX={pt:{tipos:{cs:'Casos',tec:'Técnicas',flw:'Fluxos',tpl:'Modelos',all:'Tudo'},desc:{cs:'Estudos de caso de ponta a ponta.',tec:'Técnicas do CTFL v4.0, todas no mesmo exemplo.',flw:'Como o QA anda num time ágil.',tpl:'Modelos prontos para usar no trabalho.'},
-  rot:{ap:'Aplicado na prática',st:'Referência de estudo',mx:'Prática e estudo'},mais:(n,t)=>'Mais '+n+' '+t.toLowerCase(),menos:'Recolher a lista',reduz:t=>'Reduzir: voltar só para '+t,
+  rot:{ap:'Aplicado na prática',st:'Referência de estudo',mx:'Prática e estudo',sub:'Mostrar ou esconder as técnicas'},mais:(n,t)=>'Mais '+n+' '+t.toLowerCase(),menos:'Recolher a lista',reduz:t=>'Reduzir: voltar só para '+t,
   doc:n=>n+(n===1?' documento':' documentos'),nada:q=>'Nada encontrado para “'+q+'”.',busca:'Buscar por título ou assunto',orig:'Origem'},
  en:{tipos:{cs:'Case studies',tec:'Techniques',flw:'Flows',tpl:'Templates',all:'All'},desc:{cs:'End-to-end case studies.',tec:'CTFL v4.0 techniques, all on the same example.',flw:'How QA moves through an Agile team.',tpl:'Templates ready to use at work.'},
-  rot:{ap:'Applied in practice',st:'Study reference',mx:'Practice and study'},mais:(n,t)=>n+' more '+t.toLowerCase(),menos:'Collapse the list',reduz:t=>'Collapse: back to '+t+' only',
+  rot:{ap:'Applied in practice',st:'Study reference',mx:'Practice and study',sub:'Show or hide the techniques'},mais:(n,t)=>n+' more '+t.toLowerCase(),menos:'Collapse the list',reduz:t=>'Collapse: back to '+t+' only',
   doc:n=>n+(n===1?' document':' documents'),nada:q=>'Nothing found for “'+q+'”.',busca:'Search by title or topic',orig:'Origin'}};
 const ORD=['cs','tec','flw','tpl'];
 const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const st={lang:'pt',tipo:'cs',orig:null,q:'',aberto:{}};
+const st={lang:'pt',orig:null,q:'',ab:{cs:true},sub:{}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const sem=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -499,29 +524,32 @@ function passa(d,q){const L=st.lang;const t=sem(d.t[L]+' '+d.d[L]+' '+d.c+' '+(d
 function item(d,q){const T=TX[st.lang],L=st.lang;
   const f=d.f?'<ul class="filhos">'+d.f.filter(x=>!st.orig||x.l===st.orig).map(x=>`<li><a href="#doc=${d.id}/${d.f.indexOf(x)+1}">${ICON[x.l]}<span class="sr">${T.rot[x.l]}: </span><span class="cod">${x.c}</span>${real(x.t[L],q)}</a></li>`).join('')+'</ul>':'';
   return `<li class="item"><a href="${d.u[L]}"><span class="cod">${d.c}</span><span><b>${real(d.t[L],q)}</b><small>${real(d.d[L],q)}</small></span><span class="tip">${ICON[d.l]}<span class="dica" aria-hidden="true">${T.rot[d.l]}</span><span class="sr">${T.rot[d.l]}</span></span></a>${f}</li>`}
+function item(d,q){const T=TX[st.lang],L=st.lang;
+  const fs=d.f?d.f.filter(x=>!st.orig||x.l===st.orig):[];const sub=d.f&&(q||st.sub[d.id]!==false);
+  const f=d.f?`<div class="dobra${sub?' aberta':''}"><div><ul class="filhos">`+fs.map(x=>`<li><a href="#doc=${d.id}/${d.f.indexOf(x)+1}">${ICON[x.l]}<span class="sr">${T.rot[x.l]}: </span><span class="cod">${x.c}</span>${real(x.t[L],q)}</a></li>`).join('')+'</ul></div></div>':'';
+  const tg=d.f?`<button class="tg" type="button" data-sub="${d.id}" aria-expanded="${!!sub}" aria-label="${T.rot.sub}">${'<svg class="sx" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'}</button>`:'';
+  return `<li class="item${d.f?' pai':''}">${tg}<a href="${d.u[L]}"><span class="cod">${d.c}</span><span><b>${real(d.t[L],q)}</b><small>${real(d.d[L],q)}</small></span><span class="tip">${ICON[d.l]}<span class="dica" aria-hidden="true">${T.rot[d.l]}</span><span class="sr">${T.rot[d.l]}</span></span></a>${f}</li>`}
 function draw(){
   const T=TX[st.lang],q=st.q.trim();
   $('q').placeholder=T.busca;$('leg').setAttribute('aria-label',T.orig);
-  const total=DATA.reduce((a,d)=>a+conta(d),0);
-  $('abas').innerHTML=`<button type="button" role="tab" data-t="all" aria-selected="${!!q||st.tipo==='all'}">${T.tipos.all}<span class="c">${total}</span></button><i class="sep" aria-hidden="true"></i>`+ORD.map(k=>`<button type="button" role="tab" data-t="${k}" aria-selected="${!q&&st.tipo===k}">${T.tipos[k]}<span class="c">${DATA.filter(d=>d.s===k).reduce((a,d)=>a+conta(d),0)}</span></button>`).join('');
   $('leg').innerHTML=['ap','st','mx'].map(k=>`<button type="button" data-o="${k}" aria-pressed="${st.orig===k}">${ICON[k]}${T.rot[k]}</button>`).join('');
-  const varios=q||st.tipo==='all';let h='',n=0;
-  for(const k of (varios?ORD:[st.tipo])){const its=DATA.filter(d=>d.s===k&&passa(d,q));if(!its.length)continue;
-    n+=its.reduce((a,d)=>a+(d.f?d.f.filter(x=>!st.orig||x.l===st.orig).length:1),0);
-    const lim=varios?3:5,cheio=q||st.aberto[k]||its.length<=lim+1,mostra=cheio?its:its.slice(0,lim),resto=its.length-lim;
-    const mais=(!q&&its.length>lim+1)?`<button class="mais${st.aberto[k]?' fixo':''}" type="button" data-g="${k}" aria-expanded="${!!st.aberto[k]}"><span class="pilha" aria-hidden="true">${st.aberto[k]?'':'<i></i><i></i><i></i>'}</span><span>${st.aberto[k]?T.menos:T.mais(resto,T.tipos[k])}</span></button>`:'';
-    h+=`<div class="grupo">${varios?`<h3>${T.tipos[k]}<span>${its.length}</span></h3>`:`<p class="desc">${T.desc[k]}</p>`}<ul class="lista">${mostra.map(d=>item(d,q)).join('')}${mais}</ul></div>`;}
-  if(st.tipo==='all'&&!q&&h)h+=`<button class="reduz" type="button">${T.reduz(T.tipos[st.prev||'cs'])}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 7.5 3-3 3 3"/></svg></button>`;
-  const p=$('painel-bib');p.innerHTML=h||`<p class="vazio">${esc(T.nada(q))}</p>`;p.style.animation='none';p.offsetHeight;p.style.animation='';
+  let h='',n=0;
+  for(const k of ORD){const its=DATA.filter(d=>d.s===k&&passa(d,q));if(!its.length)continue;
+    const c=its.reduce((a,d)=>a+(d.f?d.f.filter(x=>!st.orig||x.l===st.orig).length:1),0);n+=c;
+    const ab=!!(q||st.ab[k]);
+    h+=`<div class="pasta${ab?' aberta':''}"><button class="ptop" type="button" data-k="${k}" aria-expanded="${ab}">${'<svg class="sx" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'}<span class="pn">${T.tipos[k]}</span><span class="pd">${T.desc[k]}</span><span class="pc">${c}</span></button>
+      <div class="dobra${ab?' aberta':''}"><div><ul class="lista">${its.map(d=>item(d,q)).join('')}</ul></div></div></div>`;}
+  $('painel-bib').innerHTML=h||`<p class="vazio">${esc(T.nada(q))}</p>`;
   $('total').textContent=T.doc(n);
 }
-$('abas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='all'&&st.tipo!=='all')st.prev=st.tipo;st.tipo=b.dataset.t;st.q='';$('q').value='';draw()});
 $('leg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.orig=st.orig===b.dataset.o?null:b.dataset.o;draw()});
 $('painel-bib').addEventListener('click',e=>{
-  const r=e.target.closest('.reduz');
-  if(r){st.tipo=st.prev||'cs';draw();$('painel-bib').scrollIntoView({block:'end',behavior:calmo?'auto':'smooth'});$('abas').querySelector('[aria-selected=true]')?.focus({preventScroll:true});return}
-  const b=e.target.closest('.mais');if(!b)return;const g=b.dataset.g,fechou=st.aberto[g];st.aberto[g]=!st.aberto[g];draw();
-  const nb=document.querySelector(`.mais[data-g="${g}"]`);if(nb){nb.focus({preventScroll:true});if(fechou)nb.scrollIntoView({block:'center',behavior:calmo?'auto':'smooth'})}});
+  const p=e.target.closest('.ptop'),t=e.target.closest('.tg');
+  const vira=(btn,dobra,aberto)=>{btn.setAttribute('aria-expanded',aberto);dobra.classList.toggle('aberta',aberto);btn.closest('.pasta')&&p&&btn.closest('.pasta').classList.toggle('aberta',aberto)};
+  if(p){const k=p.dataset.k;st.ab[k]=!st.ab[k];vira(p,p.nextElementSibling,st.ab[k]);return}
+  if(t){const id=t.dataset.sub;st.sub[id]=st.sub[id]===false;vira(t,t.parentElement.querySelector('.dobra'),st.sub[id]!==false)}});
+$('abre-tudo').addEventListener('click',()=>{ORD.forEach(k=>st.ab[k]=true);draw()});
+$('fecha-tudo').addEventListener('click',()=>{ORD.forEach(k=>st.ab[k]=false);draw()});
 $('q').addEventListener('input',e=>{st.q=e.target.value;draw()});
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.lang=b.dataset.l;document.documentElement.dataset.lang=st.lang;document.documentElement.lang=st.lang==='pt'?'pt-BR':'en';
   document.querySelectorAll('.lang button').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -563,32 +591,40 @@ const porCaminho={};DATA.forEach(d=>{porCaminho[d.p.en]={d,l:'en'};porCaminho[d.
 const lg=()=>document.documentElement.dataset.lang||'pt';
 let yBib=0,veioDaPagina=false;
 const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const indAb={};
 function indice(cur,sec){
-  $('ind').innerHTML=['cs','tec','flw','tpl'].map(k=>`<h4>${NOMES[k][lg()==='en'?1:0]}</h4>`+DATA.filter(d=>d.s===k).map(d=>
-    `<a href="#doc=${d.id}"${cur===d&&!sec?' aria-current="page"':''}>${d.c} · ${esc(d.t[lg()])}</a>`+
-    (d.f&&cur===d?d.f.map((f,i)=>`<a class="sub" href="#doc=${d.id}/${i+1}"${sec===i+1?' aria-current="page"':''}>${esc(f.t[lg()])}</a>`).join(''):'')).join('')).join('');
+  indAb[cur.s]=indAb[cur.s]!==false;
+  $('ind').innerHTML=['cs','tec','flw','tpl'].map(k=>{const ab=indAb[k]===true||(indAb[k]===undefined&&k===cur.s);const ds=DATA.filter(d=>d.s===k);
+    return `<div class="pasta"><button class="ptop" type="button" data-k="${k}" aria-expanded="${ab}">${'<svg class="sx" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'}<span class="pn">${NOMES[k][lg()==='en'?1:0]}</span><span class="pc">${ds.reduce((a,d)=>a+(d.f?d.f.length:1),0)}</span></button>
+    <div class="dobra${ab?' aberta':''}"><div>`+ds.map(d=>`<a href="#doc=${d.id}"${cur===d&&!sec?' aria-current="page"':''}>${esc(d.t[lg()])}</a>`+
+    (d.f?d.f.map((f,i)=>`<a class="sub" href="#doc=${d.id}/${i+1}"${cur===d&&sec===i+1?' aria-current="page"':''}>${esc(f.t[lg()])}</a>`).join(''):'')).join('')+'</div></div></div>'}).join('');
 }
+$('ind').addEventListener('click',e=>{const p=e.target.closest('.ptop');if(!p)return;const ab=p.getAttribute('aria-expanded')!=='true';indAb[p.dataset.k]=ab;p.setAttribute('aria-expanded',ab);p.nextElementSibling.classList.toggle('aberta',ab)});
 async function abrir(id,sec){
   const d=DATA.find(x=>x.id===id);if(!d){location.hash='#bib';return}
   if($('leitor').hidden){yBib=scrollY;veioDaPagina=true}
   document.querySelector('main').hidden=true;$('leitor').hidden=false;document.querySelector('.rod').hidden=true;
   indice(d,sec);
-  $('onde').innerHTML=`<a href="#bib">${T('Biblioteca','Library')}</a> / ${NOMES[d.s][lg()==='en'?1:0]} / ${d.c}${sec?'.'+sec:''}`;
-  const art=$('doc'),path='../'+d.p[lg()];art.innerHTML='';$('chips').innerHTML='';
+  const art=$('doc'),path='../'+d.p[lg()];art.innerHTML='';
   try{
     if(!cache[path]){const r=await fetch(path);if(!r.ok)throw new Error(r.status);cache[path]=await r.text()}
     let html=window.marked?marked.parse(cache[path],{gfm:true}):'<pre>'+esc(cache[path])+'</pre>';
     if(window.DOMPurify)html=DOMPurify.sanitize(html);art.innerHTML=html;
   }catch(e){art.innerHTML=`<p class="msg">${T('Não consegui carregar este documento aqui.','Could not load this document here.')} <a href="https://github.com/M-Gatti/qa-portfolio/blob/main/${esc(d.p[lg()])}" target="_blank" rel="noopener">GitHub</a></p>`;return}
+  art.querySelectorAll('p').forEach(p=>{if(p.closest('.cabeca'))return;const t=p.textContent.trim(),k=t.startsWith('✅')?'ap':t.startsWith('📚')?'st':null;if(!k)return;
+    p.className='lab';p.innerHTML=(window.MKS||{})[k]+esc(t.replace(/^(✅|📚)\s*/,''))});
   art.querySelectorAll('table').forEach(t=>{const w=document.createElement('div');w.className='tbl';t.parentNode.insertBefore(w,t);w.appendChild(t)});
   art.querySelectorAll('h1,h2,h3').forEach(h=>h.id='h-'+slug(h.textContent));
-  art.querySelectorAll('p').forEach(p=>{const t=p.textContent.trim(),k=t.startsWith('✅')?'ap':t.startsWith('📚')?'st':null;if(!k)return;
-    p.className='lab';p.innerHTML=(window.MKS||{})[k]+esc(t.replace(/^(✅|📚)\s*/,''))});
-  // técnica: mostra só a seção escolhida, com as 6 em botões
-  if(d.f){const h2=[...art.querySelectorAll('h2')].slice(0,d.f.length);
-    $('chips').innerHTML=`<a href="#doc=${d.id}"${!sec?' aria-current="page"':''}>${T('Todas','All')}</a>`+d.f.map((f,i)=>`<a href="#doc=${d.id}/${i+1}"${sec===i+1?' aria-current="page"':''}>${i+1}. ${esc(f.t[lg()])}</a>`).join('');
-    if(sec&&h2[sec-1]){const keep=new Set();keep.add(art.querySelector('h1'));let n=h2[sec-1];while(n&&!(n.tagName==='H2'&&n!==h2[sec-1])){keep.add(n);n=n.nextElementSibling}
-      [...art.children].forEach(c=>{if(!keep.has(c))c.remove()})}}
+  // técnica: vira página própria; o exemplo comum às seis fica recolhido no topo
+  if(d.f&&sec){const h2=[...art.querySelectorAll('h2')];const alvo=h2[sec-1];
+    if(alvo){const corpo=[];let n=alvo.nextElementSibling;while(n&&n.tagName!=='H2'){corpo.push(n);n=n.nextElementSibling}
+      const intro=[];let m=art.querySelector('h1')?.nextElementSibling;while(m&&m.tagName!=='H2'){intro.push(m);m=m.nextElementSibling}
+      const f=d.f[sec-1],titulo=alvo.textContent.replace(/^\s*\d+\.\s*/,'');
+      const cab=document.createElement('header');cab.className='cabeca';
+      cab.innerHTML=`<span class="cod">${d.c}.${sec}</span><h1>${esc(titulo)}</h1><p>${(window.MKS||{})[f.l]||''}${esc(d.t[lg()])}</p>`;
+      const ex=document.createElement('details');ex.className='exemplo';ex.innerHTML=`<summary>${T('O exemplo usado nas seis técnicas','The example used in all six techniques')}</summary><div></div>`;
+      intro.forEach(x=>ex.lastElementChild.appendChild(x));
+      art.innerHTML='';art.append(cab);if(intro.length)art.append(ex);corpo.forEach(x=>art.append(x))}}
   // links: documento do portfólio abre aqui; o resto em nova aba
   art.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');
     if(/^https?:/i.test(h)){a.target='_blank';a.rel='noopener'}
@@ -615,7 +651,7 @@ function rota(){const m=location.hash.match(/^#doc=([\w-]+)(?:\/(\d+))?$/);if(m)
 addEventListener('hashchange',rota);
 $('volta').addEventListener('click',()=>{location.hash='#bib'});
 document.querySelector('.lang').addEventListener('click',()=>{if(!$('leitor').hidden)setTimeout(rota)});
-$('copia-mail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('gattimarcussj@gmail.com');$('aviso').textContent=T('E-mail copiado.','E-mail copied.')}catch(e){$('aviso').textContent='gattimarcussj@gmail.com'}});
+$('copia-mail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('gattimarcussj@gmail.com');$('aviso').textContent=T('Copiado.','Copied.')}catch(e){$('aviso').textContent='gattimarcussj@gmail.com'}});
 rota();
 }
 </script>
