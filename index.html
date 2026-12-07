@@ -879,6 +879,13 @@ rota();
     dds[0].textContent = `${R.testes_hoje.passou}/${R.testes_hoje.total}`;
     dds[1].textContent = R.falha_nova; dds[2].textContent = R.instaveis;
     dds[3].innerHTML = B(pc(R.aprovacao_30, 'pt'), pc(R.aprovacao_30, 'en'));
+    // enquanto o histórico não completa 30 dias, o rótulo diz desde quando conta
+    const i0 = R.dias.findIndex(d => d.total), dt = dds[3].previousElementSibling;
+    if (i0 > 0 && dt) {
+      const d = R.dias[i0].dia, longo = /Aprova|Pass/.test(dt.textContent);
+      const en = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[+d.slice(5, 7) - 1] + ' ' + (+d.slice(8, 10));
+      dt.innerHTML = B((longo ? 'Aprovação desde ' : 'Desde ') + dm(d), (longo ? 'Pass rate since ' : 'Since ') + en);
+    }
   }
   fetch(fonte, {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject()).then(R => {
     if (!R || !R.dias || !R.suites || !R.ultima_execucao) return;
