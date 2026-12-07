@@ -326,6 +326,9 @@ html[data-lang=pt] .lang i{transform:translateX(100%)}
 .icones{display:inline-flex;padding:3px;gap:2px;border-radius:12px;border:1px solid var(--linha);background:var(--sup)}
 .icones button{all:unset;cursor:pointer;width:32px;height:28px;display:grid;place-items:center;border-radius:8px;color:var(--suave);transition:background .2s,color .2s}
 .icones button:hover{background:var(--areia);color:var(--tinta)} .icones button:focus-visible{outline:2px solid var(--azul)} .icones svg{width:15px;height:15px}
+#alterna-tudo path{transform-box:fill-box;transform-origin:center;transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+#alterna-tudo[aria-expanded="true"] path{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){#alterna-tudo path{transition:none}}
 .grupo-c+.grupo-c{margin-top:6px}
 .grupo-c .ptop{border-radius:12px}
 .grupo-c .cards{padding:6px 2px 18px}
@@ -412,7 +415,7 @@ mark{background:var(--ambar-0);color:inherit;border-radius:2px}
   </div>
   <div class="barra">
     <div class="vista" role="group" aria-label="Vista"><button type="button" data-v="cartoes" aria-pressed="true"><span lang="pt">Cartões</span><span lang="en">Cards</span></button><button type="button" data-v="pastas" aria-pressed="false"><span lang="pt">Lista</span><span lang="en">List</span></button></div>
-    <div class="icones"><button type="button" id="alterna-tudo" title="Abrir todos os grupos" aria-label="Abrir todos os grupos" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4-3.5L12 6M4 10l4 3.5 4-3.5"/></svg></button></div>
+    <div class="icones"><button type="button" id="alterna-tudo" title="Fechar todos os grupos" aria-label="Fechar todos os grupos" aria-expanded="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="s1" d="M4 6l4-3.5L12 6"/><path class="s2" d="M4 10l4 3.5 4-3.5"/></svg></button></div>
     <div class="leg" id="leg" role="group"></div>
   </div>
   <div class="cartao caixa luz" id="painel-bib"></div>
@@ -653,10 +656,10 @@ function item(d,q){const T=TX[st.lang],L=st.lang;
   const f=d.f?`<div class="dobra${sub?' aberta':''}"><div><ul class="filhos">`+fs.map(x=>`<li><a href="#doc=${d.id}/${d.f.indexOf(x)+1}">${ICON[x.l]}<span class="sr">${T.rot[x.l]}: </span><span class="cod">${x.c}</span>${real(x.t[L],q)}</a></li>`).join('')+'</ul></div></div>':'';
   const tg=d.f?`<button class="tg" type="button" data-sub="${d.id}" aria-expanded="${!!sub}" aria-label="${T.rot.sub}">${'<svg class="sx" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'}</button>`:'';
   return `<li class="item${d.f?' pai':''}">${tg}<a href="${d.u[L]}"><span class="cod">${d.c}</span><span><b>${real(d.t[L],q)}</b><small>${real(d.d[L],q)}</small></span><span class="tip">${ICON[d.l]}<span class="dica" aria-hidden="true">${T.rot[d.l]}</span><span class="sr">${T.rot[d.l]}</span></span></a>${f}</li>`}
-function syncTudo(){const b=$('alterna-tudo');if(!b)return;const tudo=ORD.every(k=>st.ab[k]),en=st.lang==='en';
+function syncTudo(){const b=$('alterna-tudo');if(!b)return;const tudo=ORD.some(k=>st.ab[k]),en=st.lang==='en';
   const t=tudo?(en?'Collapse all groups':'Fechar todos os grupos'):(en?'Expand all groups':'Abrir todos os grupos');
   b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-expanded',tudo);
-  b.querySelector('path').setAttribute('d',tudo?'M4 2.5l4 3.5 4-3.5M4 13.5l4-3.5 4 3.5':'M4 6l4-3.5L12 6M4 10l4 3.5 4-3.5')}
+}
 function draw(){
   syncTudo();
   const T=TX[st.lang],q=st.q.trim();
@@ -688,7 +691,7 @@ $('painel-bib').addEventListener('click',e=>{
   if(p){const k=p.dataset.k;st.ab[k]=!st.ab[k];vira(p,p.nextElementSibling,st.ab[k]);syncTudo();return}
   if(t){const id=t.dataset.sub;st.sub[id]=st.sub[id]===false;vira(t,t.parentElement.querySelector('.dobra'),st.sub[id]!==false)}});
 document.querySelector('.vista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.vista=b.dataset.v;document.querySelectorAll('.vista button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
-$('alterna-tudo').addEventListener('click',()=>{const abrir=!ORD.every(k=>st.ab[k]);ORD.forEach(k=>st.ab[k]=abrir);draw()});
+$('alterna-tudo').addEventListener('click',()=>{const abrir=!ORD.some(k=>st.ab[k]);const tops=[...document.querySelectorAll('#painel-bib .ptop[data-k]')];if(st.q.trim()||!tops.length){ORD.forEach(k=>st.ab[k]=abrir);draw();return}ORD.forEach(k=>{if(!!st.ab[k]!==abrir){const t=tops.find(x=>x.dataset.k===k);if(t)t.click();else st.ab[k]=abrir}});syncTudo()});
 $('q').addEventListener('input',e=>{st.q=e.target.value;draw()});
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.lang=b.dataset.l;document.documentElement.dataset.lang=st.lang;document.documentElement.lang=st.lang==='pt'?'pt-BR':'en';
   document.querySelectorAll('.lang button').forEach(x=>x.setAttribute('aria-pressed',x===b));
