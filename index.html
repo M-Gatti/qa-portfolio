@@ -294,7 +294,7 @@ html[data-lang=pt] .lang i{transform:translateX(100%)}
     </div>
   </div>
   <div class="traj">
-    <div class="conta" aria-hidden="true"><b id="anos">2,3</b><span><span lang="pt">anos como QA</span><span lang="en">years as a QA</span></span><p class="geral"><b id="anos-geral">3,3</b> <span lang="pt">anos em tecnologia, contando sistemas e automação</span><span lang="en">years in tech, counting systems and automation work</span></p></div>
+    <div class="conta" aria-hidden="true"><b id="anos">2+</b><span><span lang="pt">anos como QA</span><span lang="en">years as a QA</span></span><p class="geral"><b id="anos-geral">3+</b> <span lang="pt">anos em tecnologia, contando sistemas e automação</span><span lang="en">years in tech, counting systems and automation work</span></p></div>
     <div><h3 class="t"><span lang="pt">Trajetória</span><span lang="en">Career</span></h3>
     <ol class="trilha" id="trilha">
       <li class="marco" data-build-in data-ini="0" data-fim="12"><span class="ano" aria-hidden="true">2023</span><i class="ponto" aria-hidden="true"></i>
@@ -728,7 +728,7 @@ const enche=()=>{const r=tr.getBoundingClientRect(),alvo=innerHeight*.62;const p
   const ms=marcos.map((m,i)=>Math.max(0,(i===marcos.length-1?mesHoje:+m.dataset.fim)-(+m.dataset.ini)));
   const tops=marcos.map(m=>m.offsetTop),alt=tr.offsetHeight,y=p*alt;let soma=0,somaG=0;const qa=marcos.map(m=>m.hasAttribute('data-qa'));
   marcos.forEach((m,i)=>{const a=tops[i],b=i<marcos.length-1?tops[i+1]:alt;const f=ms[i]*Math.min(1,Math.max(0,(y-a)/(b-a)));somaG+=f;if(qa[i])soma+=f});
-  const fmt=v=>document.documentElement.dataset.lang==='en'?v.toFixed(1):v.toFixed(1).replace('.',',');const totQa=ms.reduce((x,z,i)=>x+(qa[i]?z:0),0),totG=ms.reduce((x,z)=>x+z,0),ag=$('anos-geral');
+  const fmt=v=>{const h=Math.floor(v*2+1e-9)/2;if(h<=0)return '0';const t=Number.isInteger(h)?String(h):(document.documentElement.dataset.lang==='en'?h.toFixed(1):h.toFixed(1).replace('.',','));return t+'+'};const totQa=ms.reduce((x,z,i)=>x+(qa[i]?z:0),0),totG=ms.reduce((x,z)=>x+z,0),ag=$('anos-geral');
   if(an){const ra=an.getBoundingClientRect(),fora=ra.bottom<0||ra.top>innerHeight;const cheio=calmo||tudo||fora;an.textContent=fmt((cheio?totQa:soma)/12);if(ag)ag.textContent=fmt((cheio?totG:somaG)/12)}marcos.forEach(m=>m.classList.toggle('on',calmo||tudo||m.getBoundingClientRect().top+20<alvo))};
 let pend=false;addEventListener('beforeprint',()=>{tudo=true;enche()});addEventListener('afterprint',()=>{tudo=false;enche()});addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(()=>{enche();pend=false})}},{passive:true});enche();
 // menu marca a seção atual
