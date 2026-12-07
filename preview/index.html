@@ -143,6 +143,8 @@ html[data-lang=pt] .lang i{transform:translateX(100%)}
   background:rgba(252,250,246,.55);backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8);border:1px solid rgba(255,255,255,.75);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 .5px rgba(15,26,61,.12),0 18px 40px -20px rgba(15,26,61,.45)}
 .flutua a{font-weight:500;text-decoration:none;display:inline-flex;gap:4px;align-items:center;min-height:32px}
+.ilus.real{border-style:solid;border-color:#c5d9c9;color:var(--verde);background:var(--verde-0)}
+.j-suites .estado.indisponivel{color:var(--suave);background:var(--areia);border-color:var(--linha)}
 .ilus{display:inline-block;margin-left:10px;padding:2px 8px;border:1px dashed var(--linha);border-radius:6px;font:500 11.5px var(--sans);color:var(--suave);letter-spacing:0;vertical-align:1px}
 @media (max-width:760px){.corpo-j{grid-template-columns:minmax(0,1fr)}.j-suites{border-left:0;padding-left:0;border-top:1px solid var(--linha)}.j-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flutua{position:static;margin-top:12px}.palco-topo{margin-top:40px}}
@@ -627,7 +629,7 @@ mark{background:var(--ambar-0);color:inherit;border-radius:2px}
   <aside class="ind"><button class="volta" type="button" id="volta"><svg class="sx" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg><span lang="pt">Voltar à biblioteca</span><span lang="en">Back to the library</span></button><nav id="ind" aria-label="Documentos"></nav></aside>
   <article><div class="doc" id="doc" tabindex="-1"></div><nav class="pe-doc" id="pe-doc" aria-label="Documento anterior e próximo"></nav></article>
 </div>
-<footer class="rod"><div class="w"><p><span lang="pt">Prévia da reforma do portfólio. O painel do topo é uma ilustração até o painel novo do qa-engine ir ao ar. O site atual continua em</span><span lang="en">Preview of the portfolio redesign. The dashboard at the top is an illustration until the new qa-engine dashboard goes live. The current site is still at</span> <a href="../">m-gatti.github.io/qa-portfolio</a>. <span lang="pt">Sem formulários, cookies ou analytics.</span><span lang="en">No forms, cookies or analytics.</span></p></div></footer>
+<footer class="rod"><div class="w"><p><span lang="pt">Prévia da reforma do portfólio. O painel do topo lê os números da rotina diária do qa-engine; se ela não responder, aparece uma ilustração marcada. O site atual continua em</span><span lang="en">Preview of the portfolio redesign. The dashboard at the top reads the qa-engine daily run; if it does not answer, a marked illustration is shown. The current site is still at</span> <a href="../">m-gatti.github.io/qa-portfolio</a>. <span lang="pt">Sem formulários, cookies ou analytics.</span><span lang="en">No forms, cookies or analytics.</span></p></div></footer>
 
 <script>
 {
@@ -806,6 +808,81 @@ document.querySelector('.lang').addEventListener('click',()=>{if(!$('leitor').hi
 $('copia-mail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('gattimarcussj@gmail.com');$('aviso').textContent=T('Copiado.','Copied.')}catch(e){$('aviso').textContent='gattimarcussj@gmail.com'}});
 rota();
 }
+</script>
+
+<script>
+/* Janela do topo: lê o resumo do painel real do qa-engine (mesmo domínio). Sem resposta, fica a ilustração marcada. */
+(() => {
+  const jan = document.getElementById('janela'); if (!jan) return;
+  const en = () => document.documentElement.dataset.lang === 'en';
+  const B = (pt, eng) => `<span lang="pt">${pt}</span><span lang="en">${eng}</span>`;
+  const pc = (v, l) => v == null ? '–' : (l === 'en' ? v.toFixed(1) : v.toFixed(1).replace('.', ',')) + '%';
+  const dm = d => d.slice(8, 10) + '/' + d.slice(5, 7);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // só no ar (github.io) ou com ?painel=<url> para testar; fora disso fica a ilustração, sem pedido que dê 404
+  const fonte = new URLSearchParams(location.search).get('painel') || (/\.github\.io$/.test(location.hostname) ? '/qa-engine/resumo.json' : '');
+  if (!fonte) return;
+  fetch(fonte, {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject()).then(R => {
+    if (!R || !R.dias || !R.suites || !R.ultima_execucao) return;
+    const hora = R.ultima_execucao.slice(11, 16), dia = dm(R.ultima_execucao.slice(0, 10));
+    const ativas = R.suites.filter(s => s.estado !== 'indisponivel');
+    const ok = ativas.filter(s => s.estado === 'passou' || s.estado === 'instavel').length;
+    jan.querySelector('.j-rot').innerHTML = B(`Hoje · ${hora}`, `Today · ${hora}`) +
+      `<span class="ilus real">${B('dados reais · ' + dia, 'live data · ' + dia)}</span>`;
+    jan.querySelector('.j-tit').innerHTML = B(esc(R.titulo),
+      `${ok} of ${ativas.length} suite${ativas.length === 1 ? '' : 's'} passed`);
+    const dd = jan.querySelectorAll('.j-kpi dd');
+    if (dd.length === 4) {
+      dd[0].textContent = `${R.testes_hoje.passou}/${R.testes_hoje.total}`;
+      dd[1].textContent = R.falha_nova; dd[2].textContent = R.instaveis;
+      dd[3].innerHTML = B(pc(R.aprovacao_30, 'pt'), pc(R.aprovacao_30, 'en'));
+    }
+    // gráfico: mesma geometria da ilustração (eixo 80–100%, volume, falhas em vermelho, hoje destacado)
+    const svg = jan.querySelector('svg.graf'), dias = R.dias, n = dias.length;
+    if (svg && n) {
+      const x0 = 40, x1 = 590, top = 12, base = 170, X = k => x0 + (x1 - x0) * (n === 1 ? 1 : k / (n - 1));
+      const Y = t => base - (Math.max(.8, Math.min(1, t)) - .8) / .2 * (base - top);
+      const maxv = Math.max(1, ...dias.map(d => d.total));
+      let h = '';
+      [[80, base], [90, (top + base) / 2], [100, top]].forEach(([v, y]) =>
+        h += `<line class="gl" x1="40" x2="590" y1="${y}" y2="${y}"/><text class="gtx" x="32" y="${y + 4}" text-anchor="end">${v}%</text>`);
+      dias.forEach((d, k) => { if (d.total) { const hv = 12 * d.total / maxv; h += `<rect class="vol" x="${(X(k) - 3).toFixed(1)}" y="${(186 - hv).toFixed(1)}" width="6" height="${hv.toFixed(1)}" rx="1"/>`; } });
+      const pts = dias.map((d, k) => d.total ? [X(k), Y(d.passou / d.total), d.passou < d.total] : null).filter(Boolean);
+      if (pts.length) {
+        const lin = pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+        h += `<polygon class="area" points="${pts[0][0].toFixed(1)},${base} ${lin} ${pts[pts.length - 1][0].toFixed(1)},${base}"/><polyline class="linha" points="${lin}"/>`;
+        pts.forEach(p => h += p[2] ? `<circle class="pf" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6"/>` : `<circle class="pt" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2"/>`);
+        const u = pts[pts.length - 1]; h += `<circle class="hj" cx="${u[0].toFixed(1)}" cy="${u[1].toFixed(1)}" r="7"/>`;
+      }
+      [0, Math.round((n - 1) / 4), Math.round((n - 1) / 2), Math.round(3 * (n - 1) / 4), n - 1].forEach((k, i, a) =>
+        h += `<text class="gtx" x="${X(k).toFixed(1)}" y="198" text-anchor="${i === 0 ? 'start' : i === a.length - 1 ? 'end' : 'middle'}">${dm(dias[k].dia)}</text>`);
+      svg.innerHTML = h;
+      const comFalha = dias.filter(d => d.total && d.passou < d.total).length, sem = dias.filter(d => !d.total).length;
+      svg.setAttribute('aria-label', `Aprovação diária nos últimos ${n} dias, média de ${pc(R.aprovacao_30, 'pt')}, com falhas em ${comFalha} dia(s) e ${sem} dia(s) sem execução`);
+    }
+    // suítes
+    const ul = jan.querySelector('.j-suites');
+    if (ul) {
+      const inst = ul.querySelector('.j-inst');
+      const rot = {passou: B('tudo verde', 'all green'), instavel: B('passou com instável', 'passed, flaky'), indisponivel: B('indisponível hoje', 'unavailable today')};
+      ul.querySelectorAll('li:not(.j-inst)').forEach(li => li.remove());
+      R.suites.slice(0, 3).forEach(s => {
+        const li = document.createElement('li');
+        const est = s.estado === 'indisponivel' ? 'indisponivel' : s.estado === 'falhou' ? 'falhou' : 'passou';
+        const det = s.estado === 'falhou' ? esc(s.detalhe || '') : (rot[s.estado] || '');
+        li.innerHTML = `<span class="estado ${est}"><i aria-hidden="true"></i>${s.estado === 'indisponivel' ? '–' : s.passou + '/' + s.total}</span><b>${esc(s.nome)}</b><small>${det}</small>`;
+        ul.insertBefore(li, inst);
+      });
+      if (inst) {
+        const seq = (R.instaveis_seq || [])[0];
+        inst.querySelector('.seq').innerHTML = seq ? seq.map(st => `<i${st === 'falhou' ? ' class="n"' : ''}></i>`).join('') : '';
+        if (!seq) inst.querySelector('.seq').insertAdjacentHTML('beforeend', '');
+      }
+    }
+    jan.setAttribute('aria-label', en() ? 'qa-engine daily dashboard, live data' : 'Painel diário do qa-engine, com dados reais');
+    jan.classList.add('ao-vivo');
+  }).catch(() => {});
+})();
 </script>
 </body>
 </html>
