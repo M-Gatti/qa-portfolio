@@ -507,7 +507,9 @@ mark{background:var(--ambar-0);color:inherit;border-radius:2px}
 .estado.passou{color:var(--verde);background:var(--verde-0);border-color:#c5d9c9}.estado.passou i{background:var(--verde);border-radius:50%}
 .hoje{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 12px}
 .hoje dt{font-size:12px;color:var(--suave)} .hoje dd{margin:2px 0 0;font:600 22px/1.2 var(--sans);font-variant-numeric:tabular-nums}
-.spark svg{width:100%;height:60px;display:block}
+.spark{margin:4px 0 10px}.spark svg{width:100%;height:auto;aspect-ratio:440/170;display:block}
+.spark .gtx{font-size:12px}
+@media (max-width:640px){.spark .gtx{font-size:14px}}
 .spark .linha{stroke:var(--azul);stroke-width:2.2;fill:none;vector-effect:non-scaling-stroke}
 .spark .area{fill:rgba(47,63,143,.05);stroke:none}
 .spark svg{overflow:visible}
@@ -582,6 +584,7 @@ mark{background:var(--ambar-0);color:inherit;border-radius:2px}
     <a class="bt" href="https://linkedin.com/in/gattisj" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2.5"/><path d="M5 7v4M5 5v.01M8 11V7m0 1.6c.4-1 1.2-1.6 2-1.6s1 .7 1 1.6V11"/></svg>LinkedIn<svg class="sx" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5"/></svg></a>
     <a class="bt" href="https://github.com/M-Gatti" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 13c-3 .9-3-1.5-4-1.8M10 14.5v-2.2c0-.7.1-1-.3-1.4 1.7-.2 3.3-.8 3.3-3.6a2.8 2.8 0 0 0-.8-2 2.6 2.6 0 0 0 0-2s-.6-.2-2.1.8a7.2 7.2 0 0 0-3.8 0C4.8 3.1 4.2 3.3 4.2 3.3a2.6 2.6 0 0 0 0 2 2.8 2.8 0 0 0-.8 2c0 2.8 1.6 3.4 3.3 3.6-.4.4-.4.8-.3 1.4v2.2"/></svg>GitHub<svg class="sx" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5"/></svg></a>
     <button class="bt" type="button" id="copia-mail"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="m2.5 5 5.5 4 5.5-4"/></svg><span lang="pt">Copiar e-mail</span><span lang="en">Copy e-mail</span><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
+    <button class="bt" type="button" id="copia-fone"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.8"/><path d="M7 12h2"/></svg><span lang="pt">Copiar telefone</span><span lang="en">Copy phone</span><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>
     <span class="aviso" id="aviso" role="status"></span>
   </div>
   <p class="idiomas"><span lang="pt">Português (nativo) · inglês (avançado) · espanhol (intermediário)</span><span lang="en">Portuguese (native) · English (advanced) · Spanish (intermediate)</span></p>
@@ -812,6 +815,8 @@ addEventListener('hashchange',rota);
 $('volta').addEventListener('click',()=>{location.hash='#bib'});
 document.querySelector('.lang').addEventListener('click',()=>{if(!$('leitor').hidden)setTimeout(rota)});
 const MAIL=['gattimarcussj','gmail.com'].join('@');
+const FONE=['+55 31 ','9731','4-5678'].join('');
+$('copia-fone').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(FONE);$('aviso').textContent=T('Telefone copiado.','Phone copied.')}catch(e){$('aviso').textContent=FONE}});
 $('copia-mail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MAIL);$('aviso').textContent=T('E-mail copiado.','E-mail copied.')}catch(e){$('aviso').textContent=MAIL}});
 rota();
 }
