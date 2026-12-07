@@ -9,7 +9,7 @@ Organizadas pelo capítulo 4 do syllabus **ISTQB CTFL v4.0** (técnicas caixa-pr
 | [Análise de valor limite](#2-análise-de-valor-limite) | 4.2.2 | ✅ Aplicado na prática |
 | [Tabela de decisão](#3-tabela-de-decisão) | 4.2.3 | ✅ Aplicado na prática |
 | [Transição de estado](#4-transição-de-estado) | 4.2.4 | 📚 Referência de estudo |
-| [Suposição de erro](#5-suposição-de-erro-error-guessing) | 4.4.1 | 📚 Referência de estudo |
+| [Suposição de erro](#5-suposição-de-erro-error-guessing) | 4.4.1 | ✅ Aplicado na prática |
 | [Teste exploratório](#6-teste-exploratório) | 4.4.2 | ✅ Aplicado na prática |
 
 **A regra comum (TrilhaFit):** o aluno pode reservar **de 1 a 4 vagas** numa reserva (para si e convidados). Planos: *Basic*, *Plus*, *Premium*.
@@ -112,7 +112,7 @@ stateDiagram-v2
 ---
 
 ## 5. Suposição de erro (*error guessing*)
-📚 **Referência de estudo**
+✅ **Aplicado na prática**
 
 Usa o conhecimento de como os sistemas costumam falhar para antecipar defeitos. O syllabus sugere transformar esse conhecimento numa lista de **ataques de falha** (*fault attacks*).
 
