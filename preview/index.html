@@ -819,7 +819,10 @@ rota();
   const pc = (v, l) => v == null ? '–' : (l === 'en' ? v.toFixed(1) : v.toFixed(1).replace('.', ',')) + '%';
   const dm = d => d.slice(8, 10) + '/' + d.slice(5, 7);
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  fetch('/qa-engine/resumo.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject()).then(R => {
+  // só no ar (github.io) ou com ?painel=<url> para testar; fora disso fica a ilustração, sem pedido que dê 404
+  const fonte = new URLSearchParams(location.search).get('painel') || (/\.github\.io$/.test(location.hostname) ? '/qa-engine/resumo.json' : '');
+  if (!fonte) return;
+  fetch(fonte, {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject()).then(R => {
     if (!R || !R.dias || !R.suites || !R.ultima_execucao) return;
     const hora = R.ultima_execucao.slice(11, 16), dia = dm(R.ultima_execucao.slice(0, 10));
     const ativas = R.suites.filter(s => s.estado !== 'indisponivel');
