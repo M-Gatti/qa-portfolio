@@ -2,7 +2,8 @@
 
 > ✅ **Aplicado na prática** · projeto próprio, público, rodando todo dia em CI · dezembro de 2026
 > Código: [github.com/M-Gatti/qa-engine](https://github.com/M-Gatti/qa-engine) · Relatório diário: [m-gatti.github.io/qa-engine](https://m-gatti.github.io/qa-engine/)
-> Demonstrado num portal fictício e num site público de prática. Sem dado, nome ou tela de cliente.
+> Demonstrado em dois sites públicos de prática (TodoMVC e OWASP Juice Shop) e num portal fictício usado nos testes do próprio motor. Sem dado, nome ou tela de cliente.
+> Construído com apoio de IA: as specs, as decisões e a revisão são minhas; boa parte do código foi escrita pela IA a partir delas.
 
 ## O problema
 
@@ -68,7 +69,7 @@ Evidência mora no work item, não no notebook. O `qa limpar` lê o work item, l
 
 ## Rodando sozinho todo dia
 
-Um workflow agendado no GitHub Actions roda duas suítes com os mesmos comandos `qa`, o portal fictício e o [TodoMVC](https://demo.playwright.dev/todomvc) público, e publica um painel com aprovação em 30 dias, testes por dia, falhas por tipo, instáveis, vídeos, PDFs e os relatórios do Playwright.
+Um workflow agendado no GitHub Actions roda duas suítes com os mesmos comandos `qa`, o [TodoMVC](https://demo.playwright.dev/todomvc) público e a loja OWASP Juice Shop (licença MIT, numa cópia em Docker dentro da própria Action, com massa criada pelo teste), e publica um painel com aprovação em 30 dias, testes por dia, falhas por tipo, instáveis, vídeos, PDFs e os relatórios do Playwright.
 
 ## O que eu mostraria numa entrevista
 
