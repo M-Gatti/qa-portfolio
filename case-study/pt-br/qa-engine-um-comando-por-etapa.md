@@ -51,7 +51,7 @@ flowchart LR
 | Execução e evidências | roda, grava vídeo e PDF | | confiro o resultado |
 | Anexar e registrar | plano com hash, grava e lê de volta | | aprovo o plano antes de gravar |
 
-Desde 09/12/2026, o rascunho de casos da IA fica guardado e não pode ser editado; o `qa revisao` mostra o que eu mantive, ajustei, descartei ou acrescentei, e o painel exibe isso em cada suíte. As duas suítes da rotina diária são anteriores ao registro e aparecem como "rascunho da IA não registrado". A ideia veio de um comentário do Pedro Crosatte (Senior QA) no post do portfólio.
+Desde 09/12/2026, o rascunho de casos da IA fica guardado e não pode ser editado; o `qa revisao` mostra o que eu mantive, ajustei, descartei ou acrescentei, e o painel exibe isso em cada suíte. As duas suítes da rotina diária são anteriores ao registro e aparecem como "rascunho da IA não registrado". A ideia veio de um comentário de um Senior QA no post de lançamento do portfólio.
 
 ## Travas no código, não no prompt
 
