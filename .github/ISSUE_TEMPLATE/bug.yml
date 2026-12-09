@@ -1,0 +1,84 @@
+name: "Bug (exemplo fictício TrilhaFit)"
+description: "Mesmo formato que uso para registrar defeitos no Jira e no Azure DevOps."
+title: "[Área] O que acontece + quando acontece"
+labels: ["bug", "exemplo fictício", "status: novo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Exemplo fictício.** O app TrilhaFit não existe. Os campos são os mesmos do [modelo de bug report](https://m-gatti.github.io/qa-portfolio/#doc=bug-report).
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Ambiente, build/versão, plataforma, aparelho e SO, navegador
+      placeholder: "Staging, build 2.3.0 (412), Android 14, Pixel 7"
+    validations:
+      required: true
+  - type: input
+    id: conta
+    attributes:
+      label: Conta / perfil
+      description: Qual conta de teste e perfil (nunca a senha)
+    validations:
+      required: true
+  - type: textarea
+    id: precondicoes
+    attributes:
+      label: Pré-condições
+      description: Estado necessário antes do passo 1
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      description: Numerados, uma ação cada, começando de uma tela conhecida
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: dados
+    attributes:
+      label: Dados usados
+      description: Massa de teste usada nos passos (sem dado pessoal real)
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado
+      description: O que deveria acontecer, com a fonte (história, critério de aceite, regra, protótipo)
+    validations:
+      required: true
+  - type: textarea
+    id: obtido
+    attributes:
+      label: Resultado obtido
+      description: O que aconteceu, exatamente. Mensagens copiadas palavra por palavra
+    validations:
+      required: true
+  - type: dropdown
+    id: frequencia
+    attributes:
+      label: Frequência
+      options: ["Sempre", "Intermitente", "Uma vez"]
+    validations:
+      required: true
+  - type: dropdown
+    id: severidade
+    attributes:
+      label: Severidade
+      description: Impacto no produto. Prioridade é decidida com o PO.
+      options: ["Crítica", "Alta", "Média", "Baixa"]
+    validations:
+      required: true
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidência
+      description: Gravação de tela, print, requisição/resposta, logs
+  - type: input
+    id: relacionados
+    attributes:
+      label: Itens relacionados
+      description: História, caso de teste, bugs parecidos

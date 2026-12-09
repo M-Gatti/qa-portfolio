@@ -5,6 +5,8 @@
 
 A good bug report lets a developer reproduce the problem **without talking to me first**.
 
+**See them in a tracker:** three fictional TrilhaFit bugs filed as [issues in this repository](https://github.com/M-Gatti/qa-portfolio/issues?q=label%3A%22exemplo+fict%C3%ADcio%22) (written in Portuguese), with severity, status and the technique that found each one. One has already been retested and closed.
+
 ---
 
 ## Fields
