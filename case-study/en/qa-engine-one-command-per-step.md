@@ -41,6 +41,18 @@ flowchart LR
   G --> H[qa aplicar: attach + read back]
 ```
 
+## Who decides what
+
+| Step | Script (no AI) | AI | Me (QA) |
+|---|---|---|---|
+| Read the story and raise questions | | suggests questions and risks | I decide what goes to the PO |
+| Test cases | `qa revisao` compares draft and approved | writes the draft | I approve, adjust, drop or add |
+| Automated tests | | writes the code | I review and decide what becomes automated |
+| Run and evidence | runs, records video and PDF | | I check the result |
+| Attach and record | plan with a hash, writes and reads back | | I approve the plan before it writes |
+
+Since 2026-12-09 the AI's draft of test cases is kept and cannot be edited; `qa revisao` shows what I kept, adjusted, dropped or added, and the dashboard shows it for each suite. The two daily suites predate this record and show "AI draft not recorded". The idea came from a comment by Pedro Crosatte (Senior QA) on the portfolio post.
+
 ## Guards in code, not in prompts
 
 | Guard | Why |
