@@ -5,6 +5,8 @@
 
 Um bom bug report deixa o dev reproduzir o problema **sem precisar falar comigo antes**.
 
+**Veja registrados num rastreador:** três bugs fictícios do TrilhaFit abertos como [issues deste repositório](https://github.com/M-Gatti/qa-portfolio/issues?q=label%3A%22exemplo+fict%C3%ADcio%22), com severidade, status e a técnica que encontrou cada um. Um deles já passou pelo reteste e foi fechado.
+
 ---
 
 ## Campos
