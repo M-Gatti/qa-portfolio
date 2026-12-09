@@ -51,7 +51,7 @@ flowchart LR
 | Run and evidence | runs, records video and PDF | | I check the result |
 | Attach and record | plan with a hash, writes and reads back | | I approve the plan before it writes |
 
-Since 2026-12-09 the AI's draft of test cases is kept and cannot be edited; `qa revisao` shows what I kept, adjusted, dropped or added, and the dashboard shows it for each suite. The two daily suites predate this record and show "AI draft not recorded". The idea came from a comment by Pedro Crosatte (Senior QA) on the portfolio post.
+Since 2026-12-09 the AI's draft of test cases is kept and cannot be edited; `qa revisao` shows what I kept, adjusted, dropped or added, and the dashboard shows it for each suite. The two daily suites predate this record and show "AI draft not recorded". The idea came from a comment by a Senior QA on the portfolio launch post.
 
 ## Guards in code, not in prompts
 
