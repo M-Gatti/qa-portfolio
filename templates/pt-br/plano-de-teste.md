@@ -78,3 +78,5 @@ Riscos de produto definem *o que* testar com mais profundidade; riscos de projet
 ### Observações
 - O syllabus trata o plano como documento vivo: atualize quando escopo ou risco mudarem e registre o que mudou.
 - Em time pequeno, as seções 5, 9 e 10 podem ter uma linha cada.
+
+**Veja também:** [Matriz de risco](matriz-de-risco.md) · [Checklist de release](checklist-de-release.md)

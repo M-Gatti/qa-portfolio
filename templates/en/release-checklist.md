@@ -49,3 +49,5 @@ Any ❌ → the decision goes to the PO and the tech lead, with the risk written
 - [ ] Errors and user reports watched in the first 24 to 48 hours
 - [ ] Any production issue reported and triaged at once
 - [ ] Short retro: what escaped, and which test would have caught it
+
+**See also:** [Test summary report](test-summary-report.md)

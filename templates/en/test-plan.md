@@ -78,3 +78,5 @@ Product risks drive *what* to test more deeply; project risks threaten *the plan
 ### Notes
 - The syllabus treats the plan as a living document: update it when scope or risk changes, and record what changed.
 - If the team is small, sections 5, 9 and 10 can be a single line each.
+
+**See also:** [Risk matrix](risk-matrix.md) · [Release checklist](release-checklist.md)
