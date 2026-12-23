@@ -65,3 +65,5 @@ E a aula aparece como "Lotada" para os outros alunos
   - [ ] Quem recusou e-mails não recebe nada
 - **Fora do escopo:** push, SMS.
 - **Como verificar:** rodar a rotina em staging com 5 contas de teste cobrindo cada critério; comparar os destinatários com a lista esperada.
+
+**Veja também:** [Relatório de dúvidas de PBI](relatorio-de-duvidas.md)

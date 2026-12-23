@@ -47,3 +47,5 @@ A evidência (gravação de tela ou prints) vai anexada ao resultado, não fica 
 
 ## 5. Reteste
 Depois da correção: reteste do bug e, em seguida, os casos mais próximos da mudança. Correção que quebra o vizinho continua sendo história reprovada.
+
+**Veja também:** [Task de QA](../../templates/pt-br/task.md)

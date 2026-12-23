@@ -43,3 +43,5 @@ Teste baseado em risco gasta o esforço de teste onde a falha doeria mais. **Ní
 | R4 | Ordenação da lista de aulas errada em tela pequena | 2 | 1 | 2 · Baixo | Smoke em um aparelho pequeno |
 
 Revise o registro quando o escopo mudar ou um risco se concretizar. Risco que continua gerando bug sobe de probabilidade.
+
+**Veja também:** [Plano de teste](plano-de-teste.md) · [Charter exploratório](charter-exploratorio.md)

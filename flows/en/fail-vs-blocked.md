@@ -39,3 +39,5 @@ If, while testing story A, I find a defect that story A did not cause, **story A
 
 ## Why it matters
 Mixing the two hides information. A Fail says *the code needs work*; a Blocked says *the process or environment needs work*. Counting them separately shows where the team is really losing time.
+
+**See also:** [QA flow for a user story](qa-flow-user-story.md)

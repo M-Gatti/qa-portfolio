@@ -39,3 +39,5 @@ Se, testando a história A, encontro um defeito que a história A não causou, *
 
 ## Por que importa
 Misturar os dois esconde informação. Fail diz *o código precisa de ajuste*; Blocked diz *o processo ou o ambiente precisa de ajuste*. Contar separado mostra onde o time está perdendo tempo de verdade.
+
+**Veja também:** [Fluxo de QA de uma história](fluxo-de-qa-da-historia.md)

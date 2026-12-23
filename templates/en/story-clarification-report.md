@@ -40,3 +40,5 @@
 > **Rule R4: late cancellation (less than 12 h)**
 > **Observation:** a promotion can happen less than 12 h before class.
 > **Question:** if a member promoted late cancels, does the late-cancellation rule apply to them?
+
+**See also:** [Spec with acceptance criteria](spec-acceptance-criteria.md)

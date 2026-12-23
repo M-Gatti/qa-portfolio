@@ -49,3 +49,5 @@ Qualquer ❌ → a decisão vai para o PO e o tech lead, com o risco por escrito
 - [ ] Erros e relatos de usuários acompanhados nas primeiras 24 a 48 horas
 - [ ] Problema em produção registrado e triado na hora
 - [ ] Retro curta: o que escapou e qual teste teria pegado
+
+**Veja também:** [Relatório de resumo de teste](relatorio-de-resumo-de-teste.md)

@@ -47,3 +47,5 @@ Evidence (screen recording or screenshots) is attached to the result, not kept o
 
 ## 5. Retest
 After a fix: retest the bug, then rerun the cases closest to the change. A fix that breaks the neighbor is still a failed story.
+
+**See also:** [QA task](../../templates/en/task.md)

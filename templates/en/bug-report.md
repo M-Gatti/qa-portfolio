@@ -68,3 +68,5 @@ A good bug report lets a developer reproduce the problem **without talking to me
 **Evidence:** screen recording of steps 2 to 4; response of `POST /bookings/{id}/cancel` with status 200.
 
 **Notes:** the 2-hour window matches the "late cancellation" rule; the promotion may be reusing that condition to skip the notification.
+
+**See also:** [Bug triage](../../flows/en/bug-triage.md) · [Improvement](improvement.md)
