@@ -43,3 +43,5 @@ Risk-based testing spends test effort where failure would hurt most. **Risk leve
 | R4 | Class list sorting wrong on small screens | 2 | 1 | 2 · Low | Smoke on one small device |
 
 Review the register when scope changes or a risk materializes. A risk that keeps producing bugs gets its likelihood raised.
+
+**See also:** [Test plan](test-plan.md) · [Exploratory test charter](exploratory-charter.md)

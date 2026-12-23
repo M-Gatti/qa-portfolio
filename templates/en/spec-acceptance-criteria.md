@@ -65,3 +65,5 @@ And the class shows "Full" to other members
   - [ ] Members who opted out of e-mails receive nothing
 - **Out of scope:** push notifications, SMS.
 - **How to verify:** run the job on staging with 5 seed accounts covering each criterion; compare recipients with the expected list.
+
+**See also:** [Story clarification report](story-clarification-report.md)

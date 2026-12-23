@@ -68,3 +68,5 @@ Um bom bug report deixa o dev reproduzir o problema **sem precisar falar comigo 
 **Evidência:** gravação de tela dos passos 2 a 4; resposta do `POST /bookings/{id}/cancel` com status 200.
 
 **Observações:** a janela de 2 horas coincide com a regra de "cancelamento tardio"; a promoção pode estar reaproveitando essa condição para pular a notificação.
+
+**Veja também:** [Triagem de bug](../../flows/pt-br/triagem-de-bug.md) · [Melhoria](melhoria.md)

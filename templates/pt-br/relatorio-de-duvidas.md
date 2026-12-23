@@ -40,3 +40,5 @@
 > **Regra R4: cancelamento tardio (menos de 12 h)**
 > **Observação:** uma promoção pode acontecer a menos de 12 h da aula.
 > **Dúvida:** se um aluno promovido em cima da hora cancelar, a regra de cancelamento tardio vale para ele?
+
+**Veja também:** [Spec com critérios de aceite](spec-com-criterios-de-aceite.md)
